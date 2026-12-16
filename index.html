@@ -3,6 +3,264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classroom Electricity Monitoring System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f8ff;
+color:#333;
+}
+
+header{
+height:100vh;
+background:linear-gradient(135deg,#0f172a,#2563eb);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+color:white;
+}
+
+header h1{
+font-size:3.5rem;
+margin-bottom:15px;
+}
+
+header p{
+font-size:1.3rem;
+max-width:700px;
+}
+
+.btn{
+margin-top:30px;
+display:inline-block;
+padding:14px 28px;
+background:#22c55e;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+}
+
+section{
+padding:70px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:2.2rem;
+color:#2563eb;
+margin-bottom:40px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+color:#2563eb;
+margin-bottom:10px;
+}
+
+.flow{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+font-size:1.5rem;
+line-height:2;
+}
+
+.benefits{
+background:#e0f2fe;
+border-radius:15px;
+padding:30px;
+}
+
+.benefits ul{
+padding-left:20px;
+line-height:2;
+font-size:1.1rem;
+}
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+.qr{
+margin-top:20px;
+padding:15px;
+border:2px dashed white;
+display:inline-block;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚡ Classroom Electricity Monitoring System</h1>
+<p>
+A Smart Solution to Reduce Energy Wastage in Educational Institutions
+</p>
+
+<a href="#problem" class="btn">Explore Project</a>
+
+<div class="qr">
+📱 Scan QR Code Here
+</div>
+
+</header>
+
+<section id="problem">
+<h2 class="section-title">Problem Statement</h2>
+
+<div class="card">
+<p>
+Lights and fans are often left ON in empty classrooms,
+leading to unnecessary electricity consumption and increased costs.
+This project helps monitor classroom occupancy and reminds users
+to switch off electrical devices when not needed.
+</p>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">How The System Works</h2>
+
+<div class="flow">
+🏫 Detect Occupancy<br>
+⬇<br>
+⚙ Check Classroom Status<br>
+⬇<br>
+💡 Monitor Lights & Fans<br>
+⬇<br>
+📢 Send Reminder Notification<br>
+⬇<br>
+🔄 Continue Monitoring
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Computational Thinking Concepts</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Decomposition</h3>
+<p>
+Divide the problem into occupancy detection,
+device monitoring and notification management.
+</p>
+</div>
+
+<div class="card">
+<h3>Pattern Recognition</h3>
+<p>
+Identify repeated situations where electricity
+is wasted in empty classrooms.
+</p>
+</div>
+
+<div class="card">
+<h3>Abstraction</h3>
+<p>
+Focus only on occupancy and electrical devices
+instead of unnecessary details.
+</p>
+</div>
+
+<div class="card">
+<h3>Algorithm Design</h3>
+<p>
+Create a step-by-step process to monitor
+classroom electricity usage.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Features</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>✅ Occupancy Detection</h3>
+<p>Detect whether a classroom is occupied.</p>
+</div>
+
+<div class="card">
+<h3>✅ Smart Monitoring</h3>
+<p>Monitor lights, fans and electricity usage.</p>
+</div>
+
+<div class="card">
+<h3>✅ Alerts</h3>
+<p>Notify users when devices are left ON.</p>
+</div>
+
+<div class="card">
+<h3>✅ Energy Saving</h3>
+<p>Reduce electricity wastage efficiently.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Benefits</h2>
+
+<div class="benefits">
+
+<ul>
+<li>⚡ Reduces Energy Consumption</li>
+<li>🌱 Supports Environmental Sustainability</li>
+<li>🏫 Encourages Smart Campus Management</li>
+<li>💰 Saves Electricity Costs</li>
+<li>✅ Promotes Responsible Energy Usage</li>
+</ul>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Smart Energy Saver</title>
 
@@ -289,17 +547,4 @@ daily*30;
 let cost =
 monthly*8;
 
-document.getElementById('result').innerHTML=
-
-"Monthly Units : " +
-monthly.toFixed(2)+
-
-"<br><br>Estimated Bill : ₹"+
-cost.toFixed(2);
-
-}
-
-</script>
-
-</body>
-</html>
+document.getElementById('result').innerHTML
