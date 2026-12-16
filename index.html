@@ -3,66 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Classroom Electricity Monitoring System</title>
+
+<title>Smart Energy Saver</title>
 
 <style>
+
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
+font-family:Segoe UI,sans-serif;
 }
 
 body{
-background:#f4f8ff;
+background:#f4f7fc;
 color:#333;
 }
 
 header{
-height:100vh;
 background:linear-gradient(135deg,#0f172a,#2563eb);
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:20px;
 color:white;
+text-align:center;
+padding:80px 20px;
 }
 
 header h1{
-font-size:3.5rem;
-margin-bottom:15px;
+font-size:3rem;
 }
 
 header p{
-font-size:1.3rem;
-max-width:700px;
-}
-
-.btn{
-margin-top:30px;
-display:inline-block;
-padding:14px 28px;
-background:#22c55e;
-color:white;
-text-decoration:none;
-border-radius:30px;
-font-weight:bold;
+font-size:1.2rem;
+margin-top:10px;
 }
 
 section{
-padding:70px 10%;
+padding:60px 10%;
 }
 
-.section-title{
-text-align:center;
-font-size:2.2rem;
+h2{
 color:#2563eb;
-margin-bottom:40px;
+margin-bottom:20px;
 }
 
-.cards{
+.card-container{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
 gap:20px;
@@ -70,142 +53,133 @@ gap:20px;
 
 .card{
 background:white;
-padding:25px;
+padding:20px;
 border-radius:15px;
-box-shadow:0 5px 15px rgba(0,0,0,0.1);
-transition:.3s;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
 }
 
-.card:hover{
-transform:translateY(-8px);
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
 }
 
-.card h3{
-color:#2563eb;
-margin-bottom:10px;
+button{
+background:#16a34a;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
 }
 
-.flow{
-background:white;
-padding:30px;
-border-radius:15px;
-box-shadow:0 5px 15px rgba(0,0,0,0.1);
-text-align:center;
-font-size:1.5rem;
-line-height:2;
+button:hover{
+background:#15803d;
 }
 
-.benefits{
-background:#e0f2fe;
-border-radius:15px;
-padding:30px;
+#result{
+margin-top:15px;
+font-weight:bold;
 }
 
-.benefits ul{
-padding-left:20px;
-line-height:2;
-font-size:1.1rem;
+.monitor{
+background:#fff3cd;
+border-left:6px solid orange;
+padding:20px;
+border-radius:10px;
 }
 
 footer{
 background:#0f172a;
 color:white;
 text-align:center;
-padding:25px;
+padding:20px;
 }
 
-.qr{
-margin-top:20px;
-padding:15px;
-border:2px dashed white;
-display:inline-block;
-border-radius:10px;
+.qr-box{
+border:3px dashed #2563eb;
+padding:30px;
+text-align:center;
+border-radius:15px;
+background:white;
 }
+
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>⚡ Classroom Electricity Monitoring System</h1>
-<p>
-A Smart Solution to Reduce Energy Wastage in Educational Institutions
-</p>
 
-<a href="#problem" class="btn">Explore Project</a>
+<h1>⚡ Smart Energy Saver</h1>
 
-<div class="qr">
-📱 Scan QR Code Here
-</div>
+<p>Save Energy • Save Money • Save Future</p>
 
 </header>
 
-<section id="problem">
-<h2 class="section-title">Problem Statement</h2>
+<section>
+
+<h2>⚡ Electricity Bill Calculator</h2>
 
 <div class="card">
-<p>
-Lights and fans are often left ON in empty classrooms,
-leading to unnecessary electricity consumption and increased costs.
-This project helps monitor classroom occupancy and reminds users
-to switch off electrical devices when not needed.
-</p>
-</div>
-</section>
 
-<section>
-<h2 class="section-title">How The System Works</h2>
+<input type="number" id="bulbs" placeholder="Number of Bulbs">
 
-<div class="flow">
-🏫 Detect Occupancy<br>
-⬇<br>
-⚙ Check Classroom Status<br>
-⬇<br>
-💡 Monitor Lights & Fans<br>
-⬇<br>
-📢 Send Reminder Notification<br>
-⬇<br>
-🔄 Continue Monitoring
+<input type="number" id="fans" placeholder="Number of Fans">
+
+<input type="number" id="hours" placeholder="Hours Used Per Day">
+
+<button onclick="calculateBill()">
+Calculate
+</button>
+
+<p id="result"></p>
+
 </div>
 
 </section>
 
 <section>
 
-<h2 class="section-title">Computational Thinking Concepts</h2>
+<h2>🏫 Classroom Monitor Demo</h2>
 
-<div class="cards">
+<div class="monitor">
+
+<h3>Classroom A</h3>
+
+<p>Status : Empty</p>
+
+<p>Lights : ON</p>
+
+<p>Fans : ON</p>
+
+<h4>⚠ Please Switch Off Equipment</h4>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>🌱 Energy Saving Tips</h2>
+
+<div class="card-container">
 
 <div class="card">
-<h3>Decomposition</h3>
-<p>
-Divide the problem into occupancy detection,
-device monitoring and notification management.
-</p>
+💡 Use LED Bulbs
 </div>
 
 <div class="card">
-<h3>Pattern Recognition</h3>
-<p>
-Identify repeated situations where electricity
-is wasted in empty classrooms.
-</p>
+⚡ Turn Off Unused Appliances
 </div>
 
 <div class="card">
-<h3>Abstraction</h3>
-<p>
-Focus only on occupancy and electrical devices
-instead of unnecessary details.
-</p>
+🌞 Use Natural Light
 </div>
 
 <div class="card">
-<h3>Algorithm Design</h3>
-<p>
-Create a step-by-step process to monitor
-classroom electricity usage.
-</p>
+🔌 Unplug Chargers
 </div>
 
 </div>
@@ -214,75 +188,118 @@ classroom electricity usage.
 
 <section>
 
-<h2 class="section-title">Features</h2>
-
-<div class="cards">
+<h2>🧠 About Project</h2>
 
 <div class="card">
-<h3>✅ Occupancy Detection</h3>
-<p>Detect whether a classroom is occupied.</p>
-</div>
 
-<div class="card">
-<h3>✅ Smart Monitoring</h3>
-<p>Monitor lights, fans and electricity usage.</p>
-</div>
-
-<div class="card">
-<h3>✅ Alerts</h3>
-<p>Notify users when devices are left ON.</p>
-</div>
-
-<div class="card">
-<h3>✅ Energy Saving</h3>
-<p>Reduce electricity wastage efficiently.</p>
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2 class="section-title">Benefits</h2>
-
-<div class="benefits">
-
-<ul>
-<li>⚡ Reduces Energy Consumption</li>
-<li>🌱 Supports Environmental Sustainability</li>
-<li>🏫 Encourages Smart Campus Management</li>
-<li>💰 Saves Electricity Costs</li>
-<li>✅ Promotes Responsible Energy Usage</li>
-</ul>
-
-</div>
-
-</section>
-
-<section>
-
-<h2 class="section-title">Future Scope</h2>
-
-<div class="card">
 <p>
-The system can be integrated with IoT sensors,
-mobile applications and smart classrooms to
-automatically switch OFF electrical devices when
-a room is vacant.
+This Smart Energy Saver system helps reduce electricity wastage in classrooms by monitoring occupancy and reminding users to switch OFF lights and fans when not required.
 </p>
+
+<br>
+
+<h3>Who?</h3>
+<p>Students, Faculty, College Staff</p>
+
+<br>
+
+<h3>What?</h3>
+<p>Monitor Electricity Usage</p>
+
+<br>
+
+<h3>Why?</h3>
+<p>Reduce Energy Waste and Save Electricity</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>⚙️ Algorithm</h2>
+
+<div class="card">
+
+<ol>
+
+<li>Read Occupancy Sensor</li>
+
+<li>Check Room Status</li>
+
+<li>Detect Lights/Fans</li>
+
+<li>If Room Empty and Devices ON</li>
+
+<li>Send Reminder</li>
+
+<li>Repeat Monitoring</li>
+
+</ol>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>📱 Scan Website</h2>
+
+<div class="qr-box">
+
+<h3>Add Your QR Code Image Here</h3>
+
+<p>
+Upload QR image and replace this section later.
+</p>
+
 </div>
 
 </section>
 
 <footer>
 
-<h3>Developed By</h3>
-<p>Gaurav</p>
-<p>B.E. CSE (Software Engineering)</p>
-<p>Computational Thinking Project</p>
+<h3>Kumar Gaurav</h3>
+
+<p>CSE - Software Engineering</p>
+
+<p>Smart Energy Saver Project</p>
 
 </footer>
+
+<script>
+
+function calculateBill(){
+
+let bulbs =
+Number(document.getElementById('bulbs').value);
+
+let fans =
+Number(document.getElementById('fans').value);
+
+let hours =
+Number(document.getElementById('hours').value);
+
+let daily =
+((bulbs*10)+(fans*75))*hours/1000;
+
+let monthly =
+daily*30;
+
+let cost =
+monthly*8;
+
+document.getElementById('result').innerHTML=
+
+"Monthly Units : " +
+monthly.toFixed(2)+
+
+"<br><br>Estimated Bill : ₹"+
+cost.toFixed(2);
+
+}
+
+</script>
 
 </body>
 </html>
