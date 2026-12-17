@@ -529,22 +529,23 @@ Upload QR image and replace this section later.
 
 function calculateBill(){
 
-let bulbs =
-Number(document.getElementById('bulbs').value);
+function calculateBill() {
+    let bulbs = Number(document.getElementById("bulbs").value);
+    let fans = Number(document.getElementById("fans").value);
+    let hours = Number(document.getElementById("hours").value);
 
-let fans =
-Number(document.getElementById('fans').value);
+    if (bulbs < 0 || fans < 0 || hours <= 0 || hours > 24) {
+        document.getElementById("result").textContent =
+            "Please enter valid numbers and hours between 1 and 24.";
+        return;
+    }
 
-let hours =
-Number(document.getElementById('hours').value);
+    let dailyUnits = ((bulbs * 10) + (fans * 75)) * hours / 1000;
+    let monthlyUnits = dailyUnits * 30;
+    let bill = monthlyUnits * 8;
 
-let daily =
-((bulbs*10)+(fans*75))*hours/1000;
-
-let monthly =
-daily*30;
-
-let cost =
-monthly*8;
-
-document.getElementById('result').innerHTML
+    document.getElementById("result").innerHTML =
+        "Daily Units: " + dailyUnits.toFixed(2) +
+        "<br>Monthly Units: " + monthlyUnits.toFixed(2) +
+        "<br>Estimated Bill: ₹" + bill.toFixed(2);
+}
