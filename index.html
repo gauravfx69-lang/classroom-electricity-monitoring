@@ -526,26 +526,28 @@ Upload QR image and replace this section later.
 </footer>
 
 <script>
-
     function calculateBill() {
-    const bulbs = Number(document.getElementById("bulbs").value);
-    const fans = Number(document.getElementById("fans").value);
-    const hours = Number(document.getElementById("hours").value);
-    const result = document.getElementById("result");
+    let bulbs = Number(document.getElementById("bulbs").value);
+    let fans = Number(document.getElementById("fans").value);
+    let hours = Number(document.getElementById("hours").value);
 
-    if (!Number.isInteger(bulbs) || !Number.isInteger(fans) ||
-        bulbs < 0 || fans < 0 || hours <= 0 || hours > 24) {
-        result.textContent = "Please enter valid numbers.";
+    if (bulbs < 0 || fans < 0 || hours <= 0 || hours > 24) {
+        document.getElementById("result").textContent =
+            "Please enter valid numbers and hours between 1 and 24.";
         return;
     }
 
-    const dailyUnits = ((bulbs * 10) + (fans * 75)) * hours / 1000;
-    const monthlyUnits = dailyUnits * 30;
-    const bill = monthlyUnits * 8;
+    let dailyUnits = ((bulbs * 10) + (fans * 75)) * hours / 1000;
+    let monthlyUnits = dailyUnits * 30;
+    let bill = monthlyUnits * 8;
 
-    result.innerHTML =
+    document.getElementById("result").innerHTML =
         "Daily Units: " + dailyUnits.toFixed(2) +
         "<br>Monthly Units: " + monthlyUnits.toFixed(2) +
         "<br>Estimated Bill: ₹" + bill.toFixed(2);
 }
-   
+</script>
+</body>
+</html>
+
+    
